@@ -80,7 +80,7 @@ p{margin:0 0 14px}
     <h1>Old phones. <em>One power meter.</em></h1>
     <p class="soft">Add every phone you have, see how much computing they make together, then decide what to do with it.</p>
     <form class="card" id="signform">
-      <label>Name<input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required></label>
+      <label>Email<input id="u" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200" required></label>
       <label>Password<input id="p" type="password" autocomplete="current-password" maxlength="200" required></label>
       <div class="row"><button class="go" type="submit">Sign in</button><button type="button" id="signup">Create account</button></div>
     </form>
@@ -113,7 +113,6 @@ p{margin:0 0 14px}
       <div class="tag" id="mname"></div>
       <div id="mine">0</div>
       <div id="mstate"></div>
-      <div class="pair"><span>Fleet</span><b id="mfleet"></b></div>
       <div class="pair"><span>Cores used</span><b id="mcores"></b></div>
     </div>
     <p class="soft">While it is on, this phone checks in every few seconds. It works hard only for a short speed test, when it starts and when the fleet owner taps Measure all. The page has to stay open on the screen to be counted.</p>
@@ -163,7 +162,7 @@ p{margin:0 0 14px}
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const API = String(window.PHONEPOWER_API || '').replace(/\/$/, '');
+const API = window.PHONEPOWER_API, KEY = window.PHONEPOWER_KEY;
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('phonepower-' + k)); } catch (e) { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem('phonepower-' + k) : localStorage.setItem('phonepower-' + k, JSON.stringify(v)); } catch (e) {} }
@@ -180,20 +179,35 @@ function speed(n) {
   return [v >= 100 || u[0] === 1 ? Math.round(v) : v.toFixed(v >= 10 ? 1 : 2), u[1]];
 }
 const say = n => n ? speed(n).join(' ') : 'not tested';
-async function call(method, url, body, tok) {
-  if (!API) throw new Error('The server is not connected yet.');
-  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+async function send(url, body, tok) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
   let r, d;
   try {
-    r = await fetch(API + url, { method, signal: ctl.signal,
-      headers: Object.assign(body ? { 'Content-Type': 'application/json' } : {}, tok ? { Authorization: 'Bearer ' + tok } : {}),
-      body: body ? JSON.stringify(body) : undefined });
-    d = await r.json();
+    r = await fetch(API + url, { method: 'POST', signal: ctl.signal, body: JSON.stringify(body || {}),
+      headers: Object.assign({ 'Content-Type': 'application/json', apikey: KEY }, tok ? { Authorization: 'Bearer ' + tok } : {}) });
+    const x = await r.text(); d = x ? JSON.parse(x) : null;
   } catch (e) { throw new Error('Cannot reach the server. Check the connection.'); }
   finally { clearTimeout(t); }
-  if (!r.ok) { const e = new Error(d.error || 'That did not work.'); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error((d && (d.msg || d.message || d.error_description)) || 'That did not work.'); e.status = r.status; e.code = d && (d.error_code || d.code); throw e; }
   return d;
 }
+function keep(d) {
+  session = { token: d.access_token, refresh: d.refresh_token, exp: Date.now() + d.expires_in * 1000, name: (d.user && d.user.email) || (session && session.name) || '' };
+  store.set('session', session);
+}
+// Gets a fresh login key shortly before the old one runs out. One refresh at a time.
+let renewing = null;
+function fresh() {
+  if (!session) return Promise.reject(Object.assign(new Error('Sign in again.'), { status: 401 }));
+  if (session.exp - Date.now() > 60000) return Promise.resolve(session.token);
+  const was = session;
+  return renewing = renewing || send('/auth/v1/token?grant_type=refresh_token', { refresh_token: session.refresh })
+    .then(d => { if (session !== was) throw new Error('Signed out.'); keep(d); return session.token; },
+      e => { if (e.status >= 400 && e.status < 500 && e.status !== 429) { e.status = 401; e.message = 'Sign in again.'; } throw e; })
+    .finally(() => { renewing = null; });
+}
+const device_call = (fn, body) => send('/rest/v1/rpc/phonepower_' + fn, body);
+const my_call = async (fn, body) => send('/rest/v1/rpc/phonepower_' + fn, body, await fresh());
 // Runs one tap at a time per button, and shows any error in the pop up.
 function tap(el, ev, fn) {
   let busy = false;
@@ -227,29 +241,32 @@ $('m-fleet').onclick = () => { if (!session) { go('home'); toast('Sign in to see
 $('m-phone').onclick = () => { if (!device) { closeAll(); toast('This phone is not in a fleet yet.'); } else go('phone'); };
 
 /* ---------- account ---------- */
-async function sign(url) {
+async function enter(url) {
   if (!$('signform').reportValidity()) return;
-  session = await call('POST', url, { name: $('u').value, pass: $('p').value });
-  store.set('session', session); $('p').value = ''; history = []; fleet = null; go('fleet');
+  let d;
+  try { d = await send(url, { email: $('u').value.trim(), password: $('p').value }); }
+  catch (e) { if (e.code === 'email_not_confirmed') e.message = 'Open the link in your email first, then sign in.'; throw e; }
+  if (!d.access_token) { toast('Check your email for a link. Open it, then sign in here.'); return; }
+  keep(d); $('p').value = ''; history = []; fleet = null; go('fleet');
 }
-tap($('signform'), 'submit', () => sign('/api/signin'));
-tap($('signup'), 'click', () => sign('/api/signup'));
+tap($('signform'), 'submit', () => enter('/auth/v1/token?grant_type=password'));
+tap($('signup'), 'click', () => enter('/auth/v1/signup'));
 function signedOut() { session = null; store.set('session', null); fleet = null; history = []; go(device ? 'phone' : 'home'); }
-tap($('m-out'), 'click', async () => { const t = session.token; signedOut(); await call('POST', '/api/signout', {}, t); });
+tap($('m-out'), 'click', async () => { const t = session.token; signedOut(); await send('/auth/v1/logout?scope=local', {}, t).catch(() => {}); });
 
 /* ---------- fleet meter ---------- */
 let polling = false;
 async function pollFleet() {
   if (polling || view !== 'fleet' || document.hidden) return;
   polling = true;
-  const tok = session.token;
+  const who = session.name;
   try {
-    const f = await call('GET', '/api/fleet', null, tok);
-    if (session && session.token === tok) { fleet = f; history.push(f.power); if (history.length > 60) history.shift(); drawFleet(); }
-  } catch (e) { if (e.status === 401 && session && session.token === tok) signedOut(); toast(e.message); }
+    const f = await my_call('fleet');
+    if (session && session.name === who) { fleet = f; history.push(f.power); if (history.length > 60) history.shift(); drawFleet(); }
+  } catch (e) { if (e.status === 401 && session && session.name === who) signedOut(); toast(e.message); }
   polling = false;
 }
-setInterval(pollFleet, 2500);
+setInterval(pollFleet, 4000);
 function drawFleet() {
   const [v, u] = speed(fleet.power);
   $('power').textContent = v; const s = document.createElement('small'); s.textContent = u; $('power').append(s);
@@ -283,20 +300,20 @@ function showDev(id) {
   $('dinfo').textContent = [d.online ? 'Connected' : 'Away', say(d.speed), d.cores ? d.cores + ' cores' : '',
     d.online ? (d.battery == null ? 'battery not shared by its browser' : 'battery ' + Math.round(d.battery) + '%' + (d.charging ? ', charging' : '')) : ''].filter(Boolean).join(', ');
 }
-tap($('s-dev'), 'submit', authed(async () => { await call('POST', '/api/rename', { id: openDev, name: $('dname').value }, session.token); closeAll(); pollFleet(); }));
+tap($('s-dev'), 'submit', authed(async () => { await my_call('rename', { p_id: openDev, p_name: $('dname').value }); closeAll(); pollFleet(); }));
 tap($('dremove'), 'click', authed(async () => {
-  const id = openDev; await call('POST', '/api/remove', { id }, session.token);
+  const id = openDev; await my_call('remove', { p_id: id });
   if (device && device.id === id) dropDevice();
   closeAll(); pollFleet();
 }));
 tap($('measure'), 'click', authed(async () => {
-  await call('POST', '/api/measure', {}, session.token);
+  await my_call('measure');
   toast(fleet && fleet.online ? 'Testing every connected phone.' : 'No phones are connected right now.');
 }));
 
 /* ---------- adding phones ---------- */
 tap($('add'), 'click', authed(async () => {
-  const c = await call('POST', '/api/code', {}, session.token);
+  const c = await my_call('code');
   joinLink = location.href.split('#')[0] + '#join=' + c.code;
   const q = qrcode(0, 'M'); q.addData(joinLink); q.make();
   const cv = $('qr'), g = cv.getContext('2d'), n = q.getModuleCount(), m = Math.floor(cv.width / (n + 8)), off = Math.floor((cv.width - n * m) / 2);
@@ -309,7 +326,7 @@ tap($('copy'), 'click', async () => {
   catch (e) { throw new Error('The browser blocked copying. Use the code instead.'); }
 });
 tap($('addself'), 'click', authed(async () => {
-  setDevice(await call('POST', '/api/join-self', { name: 'This phone' }, session.token)); closeAll(); toast('This phone is in.'); pollFleet();
+  setDevice(await my_call('join_self', { p_name: 'This phone' })); closeAll(); toast('This phone is in.'); pollFleet();
 }));
 function askJoin(code) {
   if (device) { go('phone'); toast('This phone is already in a fleet. Leave it first to join another.'); return; }
@@ -318,7 +335,7 @@ function askJoin(code) {
 $('typecode').onclick = () => askJoin('');
 tap($('s-join'), 'submit', async () => {
   const name = $('jname').value;
-  setDevice(Object.assign(await call('POST', '/api/join', { code: $('jcode').value, name }), { name })); go('phone');
+  setDevice(Object.assign(await device_call('join', { p_code: $('jcode').value, p_name: name }), { name })); go('phone');
 });
 function checkHash() {
   const m = /^#join=([A-Za-z0-9]+)$/.exec(location.hash); if (!m) return;
@@ -360,7 +377,7 @@ function measureHere() {
     .finally(() => { ws.forEach(w => w.terminate()); URL.revokeObjectURL(url); });
 }
 function setDevice(d) {
-  device = { token: d.token, id: d.id, fleet: d.fleet, name: d.name || 'This phone', on: true };
+  device = { token: d.token, id: d.id, name: d.name || 'This phone', on: true };
   store.set('device', device); start();
 }
 function dropDevice() { stop(); device = null; store.set('device', null); lastAsk = null; if (view === 'phone') go(session ? 'fleet' : 'home'); }
@@ -372,7 +389,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { ho
 function start() {
   if (on || !device) return;
   on = true; run++; device.on = true; store.set('device', device); lastAsk = null;
-  stateText = 'Connecting.'; holdScreen(); drawPhone(); beat(); beatT = setInterval(beat, 5000);
+  stateText = 'Connecting.'; holdScreen(); drawPhone(); beat(); beatT = setInterval(beat, 8000);
 }
 function stop() {
   on = false; run++; clearInterval(beatT); if (lock) { lock.release().catch(() => {}); lock = null; }
@@ -384,10 +401,10 @@ async function beat(result) {
   if (!on || (beating && !result)) return;
   const mine = run, tok = device.token; beating = true;
   try {
-    const b = { busy: testing, battery: battery ? battery.level * 100 : null, charging: battery ? battery.charging : null };
-    if (result) Object.assign(b, result);
-    const r = await call('POST', '/api/beat', b, tok);
-    if (mine !== run) { if (device && !on) call('POST', '/api/pause', {}, tok).catch(() => {}); return; }
+    const b = { p_token: tok, p_busy: testing, p_battery: battery ? battery.level * 100 : null, p_charging: battery ? battery.charging : null };
+    if (result) Object.assign(b, { p_speed: result.speed, p_cores: result.cores });
+    const r = await device_call('beat', b);
+    if (mine !== run) { if (device && !on) device_call('pause', { p_token: tok }).catch(() => {}); return; }
     if (r.name !== device.name) { device.name = r.name; store.set('device', device); }
     if (!testing) stateText = 'Connected and counted.';
     if (lastAsk === null || r.ask > lastAsk) { lastAsk = r.ask; runTest(); }
@@ -406,23 +423,22 @@ async function runTest() {
 function drawPhone() {
   if (!device) return;
   $('onoff').textContent = on ? 'Stop' : 'Start';
-  $('mname').textContent = device.name; $('mfleet').textContent = device.fleet;
+  $('mname').textContent = device.name;
   $('mine').textContent = say(lastSpeed.speed); $('mcores').textContent = lastSpeed.cores || 'not tested';
   $('mstate').textContent = stateText;
 }
 tap($('onoff'), 'click', async () => {
   if (!on) return start();
-  const t = device.token; stop(); await call('POST', '/api/pause', {}, t);
+  const t = device.token; stop(); await device_call('pause', { p_token: t });
 });
 tap($('leave'), 'click', async () => {
-  try { await call('POST', '/api/leave', {}, device.token); } catch (e) { if (e.status !== 401) throw e; }
+  await device_call('leave', { p_token: device.token });
   dropDevice(); toast('This phone left the fleet.');
 });
 
 go(session ? 'fleet' : device ? 'phone' : 'home');
 if (device && device.on) start();
 checkHash();
-if (!API) toast('The server is not connected yet.');
 </script>
 </body>
 </html>
