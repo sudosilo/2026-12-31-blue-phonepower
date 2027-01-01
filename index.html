@@ -163,6 +163,7 @@ a.btn{display:flex;align-items:center;justify-content:center;min-height:54px;bor
     <p class="soft">Each phone runs the same hashing test on all its CPU cores, then on its graphics chip. The speed is hashes per second. CPU cycles are the top clock speed of every core added together, and only the app can read them.</p>
     <p class="soft">The app also reports battery level and battery temperature. Commands are test, pause and resume, and that is all the page can tell a phone to do.</p></details>
   <details><summary>Account</summary><button id="m-out">Sign out</button></details>
+  <div id="mtgSealContainer"></div>
 </nav>
 
 <div class="sheet" id="s-add" role="dialog" aria-label="Add a phone" hidden>
@@ -556,5 +557,6 @@ go(session ? 'fleet' : device ? 'phone' : 'home');
 if (device && device.on) start();
 checkHash();
 </script>
+<script src="https://2026-10-30-orange-scores.vercel.app/mtg-footer-v1.js" defer></script>
 </body>
 </html>
