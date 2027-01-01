@@ -1,0 +1,95 @@
+01-01 08:30:30.647  2615  2615 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:30:30.685  2615  2615 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:30:30.801  2615  2615 D AndroidRuntime: Shutting down VM
+01-01 08:30:31.071  1630  1666 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/vmdl609954199.tmp/base.apk pkg=app.phonepower isa=x86_64 dexoptFlags=boot_complete,public target-filter=quicken oatDir=/data/app/vmdl609954199.tmp/oat sharedLibraries=null
+01-01 08:30:31.189  1917  1917 D ImsResolver: maybeAddedImsService, packageName: app.phonepower
+01-01 08:30:34.211  1630  2389 I ActivityManager: START u0 {act=android.intent.action.VIEW dat=phonepower://join/RX7D8RXV flg=0x10000000 cmp=app.phonepower/.MainActivity} from uid 2000
+01-01 08:30:34.230  1630  1821 I ActivityManager: Start proc 2877:app.phonepower/u0a65 for activity app.phonepower/.MainActivity
+01-01 08:30:34.495  1630  1660 I ActivityManager: Displayed app.phonepower/.MainActivity: +275ms
+01-01 08:30:42.333  2926  2926 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:30:42.461  2926  2926 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:30:43.471  2926  2926 D AndroidRuntime: Shutting down VM
+01-01 08:30:43.555  2943  2943 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:30:43.580  2943  2943 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:30:43.582  2943  2943 D AndroidRuntime: Shutting down VM
+01-01 08:30:43.634  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:30:43.653  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:30:46.783  2969  2969 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:30:46.835  2969  2969 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:30:47.361  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:30:48.284  2969  2969 D AndroidRuntime: Shutting down VM
+01-01 08:30:53.274  2991  2991 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:30:53.301  2991  2991 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:30:55.193  2991  2991 D AndroidRuntime: Shutting down VM
+01-01 08:30:57.283  3082  3082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:30:57.310  3082  3082 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:30:59.201  3082  3082 D AndroidRuntime: Shutting down VM
+01-01 08:31:01.290  3099  3099 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:31:01.318  3099  3099 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:31:03.210  3099  3099 D AndroidRuntime: Shutting down VM
+01-01 08:31:20.287  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:31:30.293  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:31:30.293  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:31:33.812  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:31:52.397  3160  3160 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:31:52.423  3160  3160 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:31:52.426  3160  3160 D AndroidRuntime: Shutting down VM
+01-01 08:32:22.515  3171  3171 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:32:22.542  3171  3171 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:32:22.547  3171  3171 D AndroidRuntime: Shutting down VM
+01-01 08:32:33.868  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:32:37.596  1630  1820 I ActivityManager: START u0 {flg=0x10000000 cmp=app.phonepower/.MainActivity} from uid 2000
+01-01 08:32:40.686  3194  3194 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:32:40.717  3194  3194 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:32:42.628  3194  3194 D AndroidRuntime: Shutting down VM
+01-01 08:32:42.714  3209  3209 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:32:42.738  3209  3209 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:32:42.740  3209  3209 D AndroidRuntime: Shutting down VM
+01-01 08:32:42.747  3209  3217 I AndroidRuntime: NOTE: attach of thread 'Binder:3209_1' failed
+01-01 08:32:46.825  3219  3219 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:32:46.853  3219  3219 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:32:48.631  3219  3219 D AndroidRuntime: Shutting down VM
+01-01 08:32:48.720  3235  3235 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 08:32:48.744  3235  3235 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:32:48.746  3235  3235 D AndroidRuntime: Shutting down VM
+01-01 08:32:48.751  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:33:02.144  1630  1719 W InputDispatcher: channel 'f7b0a20 app.phonepower/app.phonepower.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+01-01 08:33:02.144  1630  1719 E InputDispatcher: channel 'f7b0a20 app.phonepower/app.phonepower.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+01-01 08:32:48.760  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:33:02.145  1630  1961 I WindowManager: WIN DEATH: Window{f7b0a20 u0 app.phonepower/app.phonepower.MainActivity}
+01-01 08:33:02.145  1630  1961 W InputDispatcher: Attempted to unregister already unregistered input channel 'f7b0a20 app.phonepower/app.phonepower.MainActivity (server)'
+01-01 08:33:02.145  1630  1650 I ActivityManager: Process app.phonepower (pid 2877) has died: fore TOP 
+01-01 08:33:02.145  1630  1650 W ActivityManager: Scheduling restart of crashed service app.phonepower/.MeterService in 1000ms
+01-01 08:33:02.145  1630  1650 W ActivityManager: Force removing ActivityRecord{712c3ec u0 app.phonepower/.MainActivity t5}: app died, no saved state
+01-01 08:33:03.156  1630  1653 I ActivityManager: Start proc 3263:app.phonepower/u0a65 for service app.phonepower/.MeterService
+01-01 08:33:03.157  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:33:05.118  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:33:45.205  3294  3294 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 08:33:45.233  3294  3294 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:33:45.241  3294  3294 D AndroidRuntime: Shutting down VM
+01-01 08:33:45.261  1630  1961 I ActivityManager: START u0 {flg=0x10000000 cmp=app.phonepower/.MainActivity} from uid 0
+01-01 08:33:45.515  1630  1660 I ActivityManager: Displayed app.phonepower/.MainActivity: +241ms
+01-01 08:33:50.347  3313  3313 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 08:33:50.375  3313  3313 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:33:52.315  3313  3313 D AndroidRuntime: Shutting down VM
+01-01 08:33:52.402  3329  3329 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 08:33:52.427  3329  3329 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:33:52.429  3329  3329 D AndroidRuntime: Shutting down VM
+01-01 08:33:52.468  1398  1398 D SurfaceFlinger: duplicate layer name: changing app.phonepower/app.phonepower.MainActivity to app.phonepower/app.phonepower.MainActivity#1
+01-01 08:33:54.510  3342  3342 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 08:33:54.536  3342  3342 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:33:55.552  3342  3342 D AndroidRuntime: Shutting down VM
+01-01 08:33:55.639  3355  3355 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 08:33:55.663  3355  3355 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:33:55.666  3355  3355 D AndroidRuntime: Shutting down VM
+01-01 08:34:00.689  1630  2853 I ActivityManager: START u0 {act=android.intent.action.VIEW dat=phonepower://move/b7bced66c82f554d66ff28daebfa324e flg=0x10000000 cmp=app.phonepower/.MainActivity} from uid 0
+01-01 08:34:00.701  1398  1398 D SurfaceFlinger: duplicate layer name: changing app.phonepower/app.phonepower.MainActivity to app.phonepower/app.phonepower.MainActivity#1
+01-01 08:34:05.809  3376  3376 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 08:34:05.836  3376  3376 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 08:34:06.853  3376  3376 D AndroidRuntime: Shutting down VM
+01-01 08:34:06.938  3389  3389 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 08:34:06.963  3389  3389 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-01 08:34:06.965  3389  3389 D AndroidRuntime: Shutting down VM
+01-01 08:34:07.015  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:34:10.546  1630  1630 D ZenLog  : disable_effects: 0|app.phonepower|1|null|10065,booleanState
+01-01 08:34:30.565  1630  1630 I NotificationService: Cannot find enqueued record for key: 0|app.phonepower|1|null|10065
