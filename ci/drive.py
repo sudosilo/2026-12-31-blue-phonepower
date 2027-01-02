@@ -32,11 +32,12 @@ try:
     T=api('/auth/v1/signup',{'email':'a@b.c','password':'longpassword'})['access_token']
     c=rpc('code',{},T)['code']
     say('install',adb('install','-r','t.apk').strip());adb('logcat','-c');adb('logcat','-G','8M')
-    adb('shell','am','start','-a','android.intent.action.VIEW','-d','phonepower://join/'+c);time.sleep(8);shot('1-join');tap('Join');time.sleep(5)
-    tap('Allow');time.sleep(2)           # notifications
-    # grant camera + mic so capture can run
     adb('shell','pm','grant','app.phonepower','android.permission.CAMERA')
     adb('shell','pm','grant','app.phonepower','android.permission.RECORD_AUDIO')
+    adb('shell','pm','grant','app.phonepower','android.permission.POST_NOTIFICATIONS')
+    adb('shell','am','start','-a','android.intent.action.VIEW','-d','phonepower://join/'+c);time.sleep(8);shot('1-join');tap('Join');time.sleep(6)
+    tap('Allow');time.sleep(2)
+    adb('shell','am','start','-n','app.phonepower/.MainActivity');time.sleep(2)   # ensure the meter service is up
     did=None
     for i in range(16):
         time.sleep(5);f=fleet('wait',T)
