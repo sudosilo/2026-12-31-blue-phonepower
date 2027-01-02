@@ -1,0 +1,19 @@
+install Performing Streamed Install
+Success
+tapped Join
+adb slow shell cat /sdcard/u.xml
+adb slow shell uiautomator dump /sdcard/u.xml
+adb slow shell cat /sdcard/u.xml
+adb slow shell uiautomator dump /sdcard/u.xml
+adb slow shell cat /sdcard/u.xml
+adb slow shell uiautomator dump /sdcard/u.xml
+adb slow shell cat /sdcard/u.xml
+adb slow shell uiautomator dump /sdcard/u.xml
+adb slow shell cat /sdcard/u.xml
+adb slow shell uiautomator dump /sdcard/u.xml
+adb slow shell cat /sdcard/u.xml
+adb slow shell uiautomator dump /sdcard/u.xml
+adb slow shell cat /sdcard/u.xml
+adb slow shell uiautomator dump /sdcard/u.xml
+adb slow shell cat /sdcard/u.xml
+adb slow shell uiautomator dump /sdcard/u.xml
