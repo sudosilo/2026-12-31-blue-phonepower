@@ -76,6 +76,14 @@ p{margin:0 0 14px}
 #minegpu{font:800 30px/1.1 var(--mono);color:var(--mint);height:38px;white-space:nowrap}
 .dont{margin:0 0 10px;padding-left:20px;font-weight:650;color:var(--red)}
 #dinfo{height:196px;overflow:auto;white-space:pre-line}
+#ctrltarget{width:100%;margin:0 0 14px}
+.fone{position:relative;max-width:300px;margin:0 auto 8px;border:3px solid var(--ink);border-radius:34px;background:#0d2238;padding:54px 16px 46px}
+.fone .screen{background:#eaf2fb;border-radius:12px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fone .ck{min-height:60px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 13px/1.15 system-ui;color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;cursor:pointer}
+.fone .ck:active{background:var(--blue);color:#fff}
+.fone .rail{position:absolute;left:-3px;top:96px;display:flex;flex-direction:column;gap:8px}
+.fone .rail button{width:20px;height:44px;border:0;border-radius:4px 0 0 4px;background:var(--ink);color:#fff;font:700 15px var(--mono);cursor:pointer}
+.fone .cam{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:#2a3f57}
 a.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:650;color:var(--ink);text-decoration:none;padding:0 12px;text-align:center;line-height:1.2}
 #menu a.btn{justify-content:flex-start;margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -145,13 +153,42 @@ a.btn{display:flex;align-items:center;justify-content:center;min-height:54px;bor
     <button id="move" style="width:100%;margin-bottom:16px">Move this phone to the app</button>
     <p class="soft">While it is on, this phone checks in every few seconds. It works hard only for a short speed test, when it starts and when the fleet owner taps Measure all. The page has to stay open on the screen to be counted. The Android app counts this phone with the screen off.</p>
   </section>
+
+  <section id="v-control" hidden>
+    <h2>Master control</h2>
+    <p class="soft">Pick who it hits, then tap a control. Every app phone that is connected runs it within a few seconds. The phone shows a notice while it works. Screen lock and opening an app need the screen controls turned on in the app.</p>
+    <select id="ctrltarget" aria-label="Which phones"></select>
+    <div class="fone" role="group" aria-label="Phone controls">
+      <span class="cam"></span>
+      <div class="rail"><button data-act="vol_up" aria-label="Volume up">+</button><button data-act="vol_down" aria-label="Volume down">−</button></div>
+      <div class="screen">
+        <div class="ck" data-act="camera_back">Camera, back</div>
+        <div class="ck" data-act="camera_front">Camera, front</div>
+        <div class="ck" data-act="rec_start">Record mic</div>
+        <div class="ck" data-act="rec_stop">Stop recording</div>
+        <div class="ck" data-act="torch_on">Flashlight on</div>
+        <div class="ck" data-act="torch_off">Flashlight off</div>
+        <div class="ck" data-act="vibrate">Vibrate</div>
+        <div class="ck" data-act="ring">Ring to find</div>
+        <div class="ck" data-act="media_prev">Previous</div>
+        <div class="ck" data-act="media_play">Play / pause</div>
+        <div class="ck" data-act="media_next">Next</div>
+        <div class="ck" data-act="mute">Mute</div>
+        <div class="ck" data-act="wake">Wake screen</div>
+        <div class="ck" data-act="lock">Lock screen</div>
+        <div class="ck" data-act="open">Open a link</div>
+        <div class="ck" data-act="rec60">Record one minute</div>
+      </div>
+    </div>
+    <p class="soft">Recordings and photos are saved on each phone, in the Phone Power folder. Pulling them back to here comes next.</p>
+  </section>
 </main>
 
 <div class="shade" id="shade" hidden></div>
 <nav id="menu" hidden aria-label="Menu">
   <button id="menux" aria-label="Close menu" style="width:54px">&#10005;</button>
   <details open><summary>Go to</summary>
-    <button id="m-fleet">Fleet meter</button><button id="m-phone">This phone</button></details>
+    <button id="m-fleet">Fleet meter</button><button id="m-control">Master control</button><button id="m-phone">This phone</button></details>
   <details><summary>Commands for every phone</summary>
     <button id="m-measure">Test all</button><button id="m-pause">Pause all</button><button id="m-resume">Resume all</button></details>
   <details><summary>Android app</summary><a class="btn getapp">Get the app</a></details>
@@ -315,11 +352,12 @@ function go(v) {
   if (v === 'fleet' && !session) v = 'home';
   if (v === 'phone' && !device) v = session ? 'fleet' : 'home';
   view = v;
-  for (const x of ['home', 'fleet', 'phone']) $('v-' + x).hidden = x !== v;
+  for (const x of ['home', 'fleet', 'phone', 'control']) $('v-' + x).hidden = x !== v;
   $('who').hidden = !session; if (session) $('who').textContent = session.name;
   $('m-out').disabled = !session;
   closeAll(); drawPhone();
-  if (v === 'fleet') pollFleet();
+  if (v === 'fleet' || v === 'control') pollFleet();
+  if (v === 'control') fillTargets();
   window.scrollTo(0, 0);
 }
 function open(id) { closeAll(); $('shade').hidden = false; $(id).hidden = false; }
@@ -330,6 +368,7 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeAll);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 $('m-fleet').onclick = () => { if (!session) { go('home'); toast('Sign in to see the fleet.'); } else go('fleet'); };
 $('m-phone').onclick = () => { if (!device) { closeAll(); toast('This phone is not in a fleet yet.'); } else go('phone'); };
+$('m-control').onclick = () => { if (!session) { go('home'); toast('Sign in to control the fleet.'); } else go('control'); };
 
 /* ---------- account ---------- */
 async function enter(url) {
@@ -417,6 +456,30 @@ const order = (what, one) => authed(async () => {
 tap($('measure'), 'click', order('measure'));
 for (const w of ['measure', 'pause', 'resume']) tap($('m-' + w), 'click', order(w));
 tap($('dtest'), 'click', order('measure', true)); tap($('dpause'), 'click', order('pause', true)); tap($('dresume'), 'click', order('resume', true));
+
+/* ---------- master control ---------- */
+function fillTargets() {
+  const sel = $('ctrltarget'), had = sel.value || 'all';
+  const app = fleet ? fleet.devices.filter(d => d.source === 'app') : [];
+  sel.innerHTML = '<option value="all">All phones (' + app.filter(d => d.online).length + ' connected)</option>'
+    + app.map(d => '<option value="' + d.id + '">' + d.name.replace(/[<>&]/g, '') + (d.online ? '' : ' (away)') + '</option>').join('');
+  sel.value = [...sel.options].some(o => o.value === had) ? had : 'all';
+}
+async function control(act, param) {
+  if (!session) { toast('Sign in first.'); return; }
+  const t = $('ctrltarget').value, body = { p_do: act };
+  if (t && t !== 'all') body.p_id = t;
+  if (param != null) body.p_param = param;
+  await my_call('act', body);
+  toast('Sent to ' + ((!t || t === 'all') ? 'all phones' : 'that phone') + '. They pick it up at their next check in.');
+}
+document.querySelectorAll('.fone [data-act]').forEach(el => tap(el, 'click', async () => {
+  const a = el.dataset.act;
+  if (a === 'open') { const u = prompt('Open which link or app? Paste a web address, or an app package name.'); if (u) await control('open', u.trim()); return; }
+  if (a === 'rec60') { await control('rec_start', '60'); return; }
+  await control(a);
+}));
+
 
 /* ---------- adding phones ---------- */
 tap($('add'), 'click', authed(async () => {
