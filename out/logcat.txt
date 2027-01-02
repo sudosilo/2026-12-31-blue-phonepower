@@ -1,0 +1,114 @@
+01-02 01:00:50.544  1338  1338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 01:00:50.548  1338  1338 I AndroidRuntime: Using default boot image
+01-02 01:00:50.548  1338  1338 I AndroidRuntime: Leaving lock profiling enabled
+01-02 01:00:51.296  1338  1338 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 01:00:51.944  1338  1338 D AndroidRuntime: Shutting down VM
+01-02 01:00:53.178   505   564 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~29K4HUkkemjii1G2BLmV_Q==/app.phonepower-fC9tCzgb9iQWad2R2C2nrQ==/base.apk pkg=app.phonepower isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~29K4HUkkemjii1G2BLmV_Q==/app.phonepower-fC9tCzgb9iQWad2R2C2nrQ==/oat classLoaderContext=PCL[]{}
+01-02 01:00:53.179   413  1313 V installd: DexInv: --- BEGIN '/data/app/~~29K4HUkkemjii1G2BLmV_Q==/app.phonepower-fC9tCzgb9iQWad2R2C2nrQ==/base.apk' ---
+01-02 01:00:53.276  2033  2033 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~29K4HUkkemjii1G2BLmV_Q==/app.phonepower-fC9tCzgb9iQWad2R2C2nrQ== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+01-02 01:00:53.365   413  1313 V installd: DexInv: --- END '/data/app/~~29K4HUkkemjii1G2BLmV_Q==/app.phonepower-fC9tCzgb9iQWad2R2C2nrQ==/base.apk' (success) ---
+01-02 01:00:53.387  1538  1538 I MediaProvider: Invalidating LocalCallingIdentity cache for package app.phonepower. Reason: package android.intent.action.PACKAGE_ADDED
+01-02 01:00:53.389   697   697 D AvrcpMediaPlayerList: Name of package changed: app.phonepower
+01-02 01:00:53.632   505   642 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=phonepower://join/CQMSVKXH flg=0x10000000 cmp=app.phonepower/.MainActivity} from uid 2000
+01-02 01:00:53.651   505   548 I ActivityManager: Start proc 2197:app.phonepower/u0a130 for pre-top-activity {app.phonepower/app.phonepower.MainActivity}
+01-02 01:00:53.661  2197  2197 W app.phonepower: Unexpected CPU variant for X86 using defaults: x86_64
+01-02 01:00:54.229   505   546 D ArtManagerInternalImpl: /data/misc/iorapd/app.phonepower/1/app.phonepower.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+01-02 01:00:54.230   505   546 I ActivityTaskManager: Displayed app.phonepower/.MainActivity: +596ms
+01-02 01:00:54.297   505  1452 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.phonepower flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+01-02 01:00:54.297   505   547 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.phonepower flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+01-02 01:00:58.659   414  2193 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/app.phonepower/1/app.phonepower.MainActivity/raw_traces/1798851658658643843.perfetto_trace.pb
+01-02 01:01:01.890  2347  2347 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 01:01:01.891  2347  2347 I AndroidRuntime: Using default boot image
+01-02 01:01:01.891  2347  2347 I AndroidRuntime: Leaving lock profiling enabled
+01-02 01:01:01.949  2347  2347 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 01:01:03.025  2347  2347 D AndroidRuntime: Shutting down VM
+01-02 01:01:03.492  2367  2367 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 01:01:03.494  2367  2367 I AndroidRuntime: Using default boot image
+01-02 01:01:03.494  2367  2367 I AndroidRuntime: Leaving lock profiling enabled
+01-02 01:01:03.548  2367  2367 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 01:01:03.551  2367  2367 D AndroidRuntime: Shutting down VM
+01-02 01:01:03.793   505   505 D NotificationService: 0|app.phonepower|1|null|10130: granting content://settings/system/notification_sound
+01-02 01:01:03.793   505   505 D NotificationService: 0|app.phonepower|1|null|10130: granting content://settings/system/notification_sound
+01-02 01:01:03.797   716   716 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.phonepower|1|null|10130
+01-02 01:01:03.797   716   716 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.phonepower|1|null|10130
+01-02 01:01:03.805   716   716 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.phonepower|1|null|10130
+01-02 01:01:03.805   716   716 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.phonepower|1|null|10130
+01-02 01:01:03.806   716   716 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|app.phonepower|1|null|10130
+01-02 01:01:03.807   716   716 D InterruptionStateProvider: No heads up: unimportant notification: 0|app.phonepower|1|null|10130
+01-02 01:01:10.206  2392  2392 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 01:01:10.243  2392  2392 I AndroidRuntime: Using default boot image
+01-02 01:01:10.243  2392  2392 I AndroidRuntime: Leaving lock profiling enabled
+01-02 01:01:10.529  2392  2392 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 01:01:11.670  2392  2392 D AndroidRuntime: Shutting down VM
+01-02 01:01:15.868  2409  2409 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 01:01:15.957  2409  2409 I AndroidRuntime: Using default boot image
+01-02 01:01:15.957  2409  2409 I AndroidRuntime: Leaving lock profiling enabled
+01-02 01:01:17.299  2409  2409 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 01:01:18.443  2409  2409 D AndroidRuntime: Shutting down VM
+01-02 01:01:22.570  2427  2427 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 01:01:22.619  2427  2427 I AndroidRuntime: Using default boot image
+01-02 01:01:22.619  2427  2427 I AndroidRuntime: Leaving lock profiling enabled
+01-02 01:01:24.522  2427  2427 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 01:01:29.573  2427  2427 D AndroidRuntime: Shutting down VM
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: FATAL EXCEPTION: main
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: PID: 2427
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: java.lang.RuntimeException: Error while connecting UiAutomation@81fc949[id=-1, flags=0]
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:259)
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:219)
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+01-02 01:01:29.573  2427  2427 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:399)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: Error reporting crash
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:540)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:348)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:306)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4558)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4555)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4546)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:158)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+01-02 01:01:29.672  2427  2427 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2203)
+01-02 01:01:32.944  2444  2444 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 01:01:33.043  2444  2444 I AndroidRuntime: Using default boot image
+01-02 01:01:33.043  2444  2444 I AndroidRuntime: Leaving lock profiling enabled
+01-02 01:01:34.360  2444  2444 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 01:01:39.407  2444  2444 D AndroidRuntime: Shutting down VM
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: FATAL EXCEPTION: main
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: PID: 2444
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: java.lang.RuntimeException: Error while connecting UiAutomation@51c6bcc[id=-1, flags=0]
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:259)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:219)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:399)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: Error reporting crash
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:540)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:348)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:306)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4558)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4555)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4546)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:158)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+01-02 01:01:39.407  2444  2444 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2203)
+01-02 01:01:43.951   505  1475 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.phonepower/.MainActivity} from uid 2000
+01-02 01:02:45.614  2197  2385 I CameraManagerGlobal: Connecting to camera service
+01-02 01:03:06.425   505   541 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{e3c5aeb u0 app.phonepower/.MainActivity t9}
+01-02 01:03:06.425   505   541 W ActivityTaskManager: Activity pause timeout for ActivityRecord{e3c5aeb u0 app.phonepower/.MainActivity t9}
+01-02 01:03:15.999   505   547 W ActivityManager: Bringing down service while still waiting for start foreground: ServiceRecord{ae530a3 u0 app.phonepower/.CaptureService}

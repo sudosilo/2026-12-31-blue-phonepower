@@ -1,0 +1,30 @@
+install Performing Streamed Install
+Success
+tapped Join
+NOT FOUND Allow
+wait | online True note None src app
+no shot 2-running
+push torch_on -> id 1
+   (no note seen)
+push vol_up -> id 2
+   note: 'volume up'
+push vibrate -> id 3
+   note: 'volume up'
+push ring -> id 4
+   note: 'volume up'
+push media_play -> id 5
+   note: 'volume up'
+push wake -> id 6
+   note: 'volume up'
+push lock -> id 7
+   note: 'lock needs accessibility'
+push mute -> id 8
+   note: 'lock needs accessibility'
+push open -> id 9
+   note: 'lock needs accessibility'
+push rec_start -> id 10
+   note: 'lock needs accessibility'
+push camera_back -> id 11
+   note: 'lock needs accessibility'
+files 
+no shot 3-after
