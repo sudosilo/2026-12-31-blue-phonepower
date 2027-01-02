@@ -38,4 +38,5 @@ jobs:
           target: ${{ matrix.api == 34 && 'google_apis' || 'default' }}
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back emulated -camera-front emulated
           script: bash ci/run.sh ${{ matrix.api }}
-          env: { GT: '${{ github.token }}' }
+        env:
+          GT: ${{ github.token }}
