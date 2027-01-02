@@ -17,7 +17,7 @@ public class MainActivity extends Activity {
     private final Handler h = new Handler(Looper.getMainLooper());
     private LinearLayout joinBox, meterBox;
     private EditText code, name;
-    private Button onoff, join, battery;
+    private Button onoff, join, battery, perms;
     private TextView title, status, cpu, gpu, info;
     private boolean busy;
     private final Runnable tick = new Runnable() { public void run() { draw(); h.postDelayed(this, 1000); } };
@@ -78,6 +78,10 @@ public class MainActivity extends Activity {
         button(meterBox, "Test now", 0xFFFFFFFF, INK, new View.OnClickListener() { public void onClick(View v) {
             Phone.prefs(MainActivity.this).edit().putBoolean("on", true).apply(); MeterService.start(MainActivity.this, MeterService.TEST); } });
         battery = button(meterBox, "Allow running with the screen off", 0xFFFFFFFF, INK, new View.OnClickListener() { public void onClick(View v) { background(); } });
+        perms = button(meterBox, "Allow camera and mic", 0xFFFFFFFF, INK, new View.OnClickListener() { public void onClick(View v) { askMedia(); } });
+        button(meterBox, "Turn on screen controls", 0xFFFFFFFF, INK, new View.OnClickListener() { public void onClick(View v) {
+            try { startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); } catch (Exception e) { toast("No accessibility settings on this phone."); }
+        } });
         button(meterBox, "Leave fleet", 0xFFFFFFFF, RED, new View.OnClickListener() { public void onClick(View v) { leave(); } });
         text(meterBox, "CPU", 14, SOFT, true, 1).setPadding(0, dp(18), 0, 0);
         cpu = text(meterBox, "", 32, BLUE, true, 1);
@@ -154,6 +158,10 @@ public class MainActivity extends Activity {
     private boolean free() {
         return Build.VERSION.SDK_INT < 23 || ((PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName());
     }
+    private void askMedia() {
+        if (Build.VERSION.SDK_INT >= 23) requestPermissions(new String[] { "android.permission.CAMERA", "android.permission.RECORD_AUDIO" }, 2);
+        else toast("Already allowed on this phone.");
+    }
     private void background() {
         if (free()) return;
         try { startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()))); }
@@ -167,6 +175,9 @@ public class MainActivity extends Activity {
         title.setText(p.getString("name", "")); status.setText(MeterService.status);
         onoff.setText(MeterService.running ? "Stop" : "Start");
         battery.setText(free() ? "Runs with the screen off" : "Allow running with the screen off"); battery.setEnabled(!free());
+        boolean media = Build.VERSION.SDK_INT < 23 || (checkSelfPermission("android.permission.CAMERA") == android.content.pm.PackageManager.PERMISSION_GRANTED
+            && checkSelfPermission("android.permission.RECORD_AUDIO") == android.content.pm.PackageManager.PERMISSION_GRANTED);
+        perms.setText(media ? "Camera and mic allowed" : "Allow camera and mic"); perms.setEnabled(!media);
         cpu.setText(Phone.speed(p.getLong("cpu", 0))); gpu.setText(Phone.speed(p.getLong("gpu", 0)));
         double hz = Phone.cpuHz(); double[] b = Phone.battery(this);
         info.setText(Phone.model() + "\n" + Phone.cpuName() + ", " + Phone.cores() + " cores"

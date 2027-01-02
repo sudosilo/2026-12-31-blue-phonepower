@@ -6,7 +6,7 @@ import android.content.pm.ServiceInfo;
 import android.os.*;
 import org.json.*;
 
-/** Checks in with the fleet, and obeys test, pause and resume. Nothing else can be asked of it. */
+/** Checks in with the fleet, reports speed, and runs the master controls Blue sends from the page. */
 public class MeterService extends Service implements Runnable {
     static final String TEST = "app.phonepower.TEST";
     static final double HOT = 42, LOW = 20;
@@ -68,6 +68,7 @@ public class MeterService extends Service implements Runnable {
         double[] b = Phone.battery(this);
         JSONObject p = extra == null ? new JSONObject() : extra;
         p.put("source", "app").put("busy", busy).put("charging", b[2] > 0).put("note", note);
+        p.put("since", Phone.prefs(this).getLong("act", 0));
         if (b[0] >= 0) p.put("battery", b[0]);
         p.put("battery_wh", Phone.wattHours(this));
         if (b[1] >= 0) p.put("temp", b[1]);
@@ -94,6 +95,19 @@ public class MeterService extends Service implements Runnable {
         return got[0];
     }
 
+    /** Runs each control the page sent, oldest first, and remembers the last id so none runs twice. */
+    private void doActions(JSONArray acts) {
+        if (acts == null) return;
+        long last = Phone.prefs(this).getLong("act", 0);
+        for (int i = 0; i < acts.length(); i++) {
+            JSONObject a = acts.optJSONObject(i); if (a == null) continue;
+            long id = a.optLong("id"); if (id <= last) continue;
+            String word = Actions.run(this, a.optString("action"), a.optString("param", ""));
+            last = id; Phone.prefs(this).edit().putLong("act", last).apply();
+            if (word != null) { say(word); try { report(null, false, word); } catch (Exception e) {} }
+        }
+    }
+
     @Override public void run() {
         SharedPreferences prefs = Phone.prefs(this);
         long done = prefs.getLong("ask", 0);
@@ -108,6 +122,7 @@ public class MeterService extends Service implements Runnable {
                 prefs.edit().putString("name", r.optString("name")).apply();
                 synchronized (bell) { test = testNow || ask > done; if (!paused && hold.isEmpty()) testNow = false; }
                 say(paused ? "Paused from the fleet page." : !hold.isEmpty() ? "Connected, " + hold + "." : "Connected and counted.");
+                doActions(r.optJSONArray("actions"));
                 if (test && !paused && hold.isEmpty() && !stop) {
                     say("Running the speed test.");
                     report(null, true, "");
